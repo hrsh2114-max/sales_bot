@@ -19,12 +19,13 @@ app.use(bodyParser.json());
 app.use(cors());
 
 // --- CONFIGURATION ---
-const WHATSAPP_TOKEN = 'EAAOzcPZAhqQcBPMOQo4RZBC8AOYq6kECayn5hYNneKB7ZAiKuMj5TTXhFJUcnDHlMhGaCkokddSBtpJrIwPPoY6fwyegCvEEQAIMtz7LQZA2Cakf7rjqdoXttkqaa6rUnwTqNg417Hr0WZAlOwkbk3xTVabcx1lM9Nwv0LIcX4dZBf7seZBg57UCuq95lkMpP2zXwHaXV7U9mx2NImUqNFxAu5T6g0bZCTFtdOkr'; 
-const VERIFY_TOKEN = 'my-super-secret-bot-123';
-const PHONE_NUMBER_ID = '733703936491560';
-const GEMINI_API_KEY = 'AIzaSyA-lDlk4QOc8QBswxtwFm7dZe0iRMbD2zI'; 
-const EXPERT_PHONE_NUMBER = '919102766360';
-const QR_CODE_IMAGE_URL = 'https://i.postimg.cc/8cwm1XVW/File.jpg';
+// --- CONFIGURATION ---
+const WHATSAPP_TOKEN = process.env.WHATSAPP_TOKEN;
+const VERIFY_TOKEN = process.env.VERIFY_TOKEN;
+const PHONE_NUMBER_ID = process.env.PHONE_NUMBER_ID;
+const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
+const EXPERT_PHONE_NUMBER = process.env.EXPERT_PHONE_NUMBER;
+const QR_CODE_IMAGE_URL = process.env.QR_CODE_IMAGE_URL;
 
 const PORT = process.env.PORT || 3000;
 const conversationState = {};
@@ -251,3 +252,4 @@ async function sendNotificationToExpert(summary) {
 server.listen(PORT, () => {
     console.log(`Server is listening on port ${PORT}`);
 });
+
